@@ -3,7 +3,7 @@ Methods below will try and refresh the access_token if they receive a 401 respon
 ## fetchData
 
 Fetches raw data and returns JSON data
-
+```swift
 let fetchQuery = "SELECT Id FROM Account"
 
 var body: some View {
@@ -20,3 +20,4 @@ var body: some View {
     Text("Fetch Accounts")
   }.padding(.all)
 }
+```
