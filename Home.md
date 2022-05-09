@@ -1,1 +1,1 @@
-Welcome to the sssdk wiki!
+Welcome to the Simple Salesforce SDK wiki!
