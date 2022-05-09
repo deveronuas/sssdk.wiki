@@ -1,4 +1,4 @@
-We follow GitFlow for features and fixes as well as releases. More info here: https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
+We follow GitFlow for features and fixes as well as releases. More info here: [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
 
 ## Release Process
 
