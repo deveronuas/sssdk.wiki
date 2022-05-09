@@ -1,0 +1,79 @@
+## configure
+
+Saves configuration data in memory
+
+!! Required To use the SSSDK framework you must configure its params before calling other methods
+
+```swift
+let HOST = "your host url"
+let CLIENTID = "your client's id"
+let CLIENTSECRET = "your client's secret"
+let REDIRECTURI = "your redirect uri"
+
+SSSDK.shared.configure(host: HOST, redirectUri: REDIRECTURI, clientId: CLIENTID, clientSecret: CLIENTSECRET)
+```
+
+## login
+Returns login view with the configured host and redirectUri. Most common use case would be to present this page in sheet.
+
+```swift
+@State private var launchLoginView = false
+
+var body: some View {
+  VStack {
+    Button {
+      launchLoginView.toggle()
+    } label: {
+      Text("Login")
+    }
+    .sheet(isPresented: $launchLoginView) {
+      try? SSSDK.shared.login()
+    }
+  }
+}
+```
+
+## handleAuthRedirect
+This method should be called in your app's handler for the auth redirect URI. It will extract the `access_token`, `refresh_token` and save them to keychain. It also uses Salesforce's introspection endpoint to fetch and store the `expiry` of the `access_token` and saves it to keychain.
+
+```swift
+ContentView()
+  .onOpenURL(perform: { url in
+    do {
+      try SSSDK.shared.handleAuthRedirect(urlReceived: url)
+    } catch {
+      print(error.localizedDescription)
+    }
+  })
+```
+
+## logout
+Erases `access_token`, `refresh_token` and `expiry` data from keychain
+
+```swift
+var body: some View {
+  Button{
+    SSSDK.shared.logout()
+  } label: {
+    Text("Logout")
+  }.padding(.all)
+}
+```
+
+## refershAccessToken
+Refreshes the `access_token`, then updates the keychain.
+It also uses Salesforce's introspection endpoint to fetch and store the `expiry` of the `access_token` and saves it to keychain.
+
+```swift
+var body: some View {
+  Button {
+    do {
+      try SSSDK.shared.refershAccessToken()
+    } catch {
+      print(error.localizedDescription)
+    }
+  } label: {
+    Text("Refresh Token")
+  }.padding(.all)
+}
+```
