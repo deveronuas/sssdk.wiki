@@ -39,8 +39,12 @@ This method should be called in your app's handler for the auth redirect URI. It
 ```swift
 ContentView()
   .onOpenURL(perform: { url in
-    do {
-      try SSSDK.shared.handleAuthRedirect(urlReceived: url)
+   do {
+      try SSSDK.shared.handleAuthRedirect(urlReceived: url) { error in
+        if let error = error {
+          print(error)
+        }
+      }
     } catch {
       print(error.localizedDescription)
     }
@@ -66,14 +70,25 @@ It also uses Salesforce's introspection endpoint to fetch and store the `expiry`
 
 ```swift
 var body: some View {
-  Button {
-    do {
-      try SSSDK.shared.refershAccessToken()
+   do {
+      try SSSDK.shared.refershAccessToken { error in
+        if let error = error {
+          print(error)
+        }
+      }
     } catch {
       print(error.localizedDescription)
     }
-  } label: {
-    Text("Refresh Token")
-  }.padding(.all)
-}
+```
+## isAuthenticated 
+This method returns true if user have the access token and refresh token.
+
+```swift 
+  var body: some View {
+    if SSSDK.shared.isAuthenticated() {
+      HomeView()
+    } else {
+      LoginView()
+    }
+  }
 ```
