@@ -9,7 +9,7 @@ let fetchQuery = "SELECT Id FROM Account"
 var body: some View {
   Button{
     do {
-      try SSSDK.shared.fetchData(by: fetchQuery) { data in
+      try SSSDK.shared.fetchData(by: Constants.fetchQuery(searchTerm: self.searchTerm)) { data, error in
         guard let data = data else { return }
         print(String(decoding: data, as: UTF8.self))
       }
@@ -21,3 +21,22 @@ var body: some View {
   }.padding(.all)
 }
 ```
+
+## update
+
+Updates salesforce record using sObject.
+```swift
+ var fieldUpdates: [String: Any] = [:]
+      fieldUpdates["Lab_Reference__c"] = self.labReferenceValue
+      let objectName = "Sampling_Point__c"
+      do {
+        try SSSDK.shared.update(objectName: objectName, objectId: point.id, with: fieldUpdates) { error in
+          if let error = error {
+            print(error)
+          }
+        }  
+       } catch {
+         print(error.localizedDescription)
+       }
+```
+
