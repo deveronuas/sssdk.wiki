@@ -26,11 +26,13 @@ var body: some View {
 
 Updates salesforce record using sObject.
 ```swift
- var fieldUpdates: [String: Any] = [:]
-      fieldUpdates["Lab_Reference__c"] = self.labReferenceValue
-      let objectName = "Sampling_Point__c"
+func update () {
+      var fieldUpdates: [String: Any] = [:]
+      fieldUpdates["sample_data"] = "value"
+      let objectName = "your object name"
+      let id = "your object id"
       do {
-        try SSSDK.shared.update(objectName: objectName, objectId: point.id, with: fieldUpdates) { error in
+        try SSSDK.shared.update(objectName: objectName, objectId: id, with: fieldUpdates) { error in
           if let error = error {
             print(error)
           }
@@ -38,5 +40,6 @@ Updates salesforce record using sObject.
        } catch {
          print(error.localizedDescription)
        }
+}
 ```
 
