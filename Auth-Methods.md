@@ -57,7 +57,15 @@ Erases `access_token`, `refresh_token` and `expiry` data from keychain
 ```swift
 var body: some View {
   Button{
-    SSSDK.shared.logout()
+    do {
+      try SSSDK.shared.logout { error in
+        if let error = error {
+          print(error.localizedDescription)
+        }
+      }
+    } catch {
+      print(error.localizedDescription)
+    }
   } label: {
     Text("Logout")
   }.padding(.all)
