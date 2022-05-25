@@ -52,7 +52,7 @@ ContentView()
 ```
 
 ## logout
-Erases `access_token`, `refresh_token` and `expiry` data from keychain
+Revokes access token from salesforce and erases `access_token`, `refresh_token` and `expiry` data from keychain
 
 ```swift
 var body: some View {
