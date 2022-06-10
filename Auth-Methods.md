@@ -6,11 +6,11 @@ Saves configuration data in memory
 
 ```swift
 let HOST = "your host url"
-let CLIENTID = "your client's id"
-let CLIENTSECRET = "your client's secret"
-let REDIRECTURI = "your redirect uri"
+let REDIRECT_URI = "your redirect uri"
+let CLIENT_ID = "your client's id"
+let CLIENT_SECRET = "your client's secret"
 
-SSSDK.shared.configure(host: HOST, redirectUri: REDIRECTURI, clientId: CLIENTID, clientSecret: CLIENTSECRET)
+SSSDK.shared.configure(host: HOST, redirectUri: REDIRECT_URI, clientId: CLIENT_ID, clientSecret: CLIENT_SECRET)
 ```
 
 ## login
@@ -27,7 +27,7 @@ var body: some View {
       Text("Login")
     }
     .sheet(isPresented: $launchLoginView) {
-      try? SSSDK.shared.login()
+      try? SSSDK.shared.loginView()
     }
   }
 }
@@ -72,7 +72,7 @@ var body: some View {
 }
 ```
 
-## refershAccessToken
+## refreshAccessToken
 Refreshes the `access_token`, then updates the keychain.
 It also uses Salesforce's introspection endpoint to fetch and store the `expiry` of the `access_token` and saves it to keychain.
 
