@@ -2,7 +2,7 @@
 
 Methods below will try and refresh the access_token if they receive a 401 response from the server. If the refresh fails, we logout.
 
-## Fetch Data
+## fetchData
 
 Fetches raw data and returns JSON data
 ```swift
@@ -24,7 +24,7 @@ var body: some View {
 }
 ```
 
-## Update data
+## update
 
 Updates salesforce record using sObject.
 ```swift
