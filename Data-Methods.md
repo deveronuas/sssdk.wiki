@@ -1,3 +1,5 @@
+
+
 Methods below will try and refresh the access_token if they receive a 401 response from the server. If the refresh fails, we logout.
 
 ## fetchData
@@ -43,3 +45,5 @@ func update () {
 }
 ```
 
+## References 
+  Execute a SOQL Query [Execute a SOQL Query](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_query.htm)
