@@ -100,3 +100,7 @@ This method returns true if user have the access token and refresh token.
     }
   }
 ```
+
+## Reference
+[OAuth 2.0 User-Agent Flow for Desktop or Mobile App Integration](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_user_agent_flow.htm&type=5)
+
