@@ -28,7 +28,7 @@ var body: some View {
 
 Updates salesforce record using sObject.
 ```swift
-func update () {
+func update() {
       var fieldUpdates: [String: Any] = [:]
       fieldUpdates["sample_data"] = "value"
       let objectName = "your object name"
@@ -44,8 +44,52 @@ func update () {
        }
 }
 ```
+## insert
 
+Insert record using sObject.
+```swift
+func insert() {
+      var fieldUpdates: [String: Any] = [:]
+      fieldUpdates["sample_data"] = "value"
+      let objectName = "your object name"
+      do {
+        try SSSDK.shared.insert(objectName: objectName, with: fieldUpdates) { error in
+          if let error = error {
+            print(error)
+          }
+        }  
+       } catch {
+         print(error.localizedDescription)
+       }
+}
+```
+## upsert
+
+Upsert record using sObject.
+```swift
+func insert() {
+      var fieldUpdates: [String: Any] = [:]
+      fieldUpdates["sample_data"] = "value"
+      let objectName = "your object name"
+      let externalIdFieldName = "Account_Number_c"
+      let externalIdFieldValue = 123456
+      do {
+        try SSSDK.shared.upsert(objectName: objectName,
+                                with: fieldUpdates,
+                                externalIdFieldName: externalIdFieldName,
+                                externalIdFieldValue: externalIdFieldValue) { error in
+          if let error = error {
+            print(error)
+          }
+        }  
+       } catch {
+         print(error.localizedDescription)
+       }
+}
+```
 ## References 
  [Execute a SOQL Query](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_query.htm)
 
  [Example working with record](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_sobject_create.htm)
+
+ [Insert or Update (Upsert) a Record Using an External ID](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/dome_upsert.htm)
